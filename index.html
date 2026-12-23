@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Tutorials</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f5;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        h1 {
+            color: #222;
+            margin-bottom: 25px;
+            font-size: 34px;
+        }
+
+        /* Language Cards */
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        .card {
+            width: 250px;
+            height: 240px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+        }
+
+        .card img {
+            width: 125px;
+            height: 135px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            color: #333;
+            font-size: 23px;
+        }
+
+        /* Selected Card */
+
+        #html:checked ~ .container label[for="html"],
+        #css:checked ~ .container label[for="css"],
+        #python:checked ~ .container label[for="python"],
+        #java:checked ~ .container label[for="java"] {
+            border: 3px solid #1684e8;
+            transform: translateY(-5px);
+        }
+
+        /* Description Section */
+
+        .description {
+            display: none;
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+            animation: show 0.4s ease;
+        }
+
+        @keyframes show {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #html:checked ~ .html-description,
+        #css:checked ~ .css-description,
+        #python:checked ~ .python-description,
+        #java:checked ~ .java-description {
+            display: block;
+        }
+
+        .description h2 {
+            color: #1684e8;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .description p {
+            color: #333;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        /* Tutorial Button */
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #087bea;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+            transform: scale(1.05);
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 25px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 300px;
+                height: 210px;
+            }
+
+            .description {
+                padding: 22px;
+            }
+
+            .description p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>HTML CSS PYTHON AND JAVA</h1>
+
+    <!-- Radio Buttons -->
+
+    <input type="radio" name="language" id="html" checked>
+    <input type="radio" name="language" id="css">
+    <input type="radio" name="language" id="python">
+    <input type="radio" name="language" id="java">
+
+    <!-- Language Images -->
+
+    <div class="container">
+
+        <label for="html" class="card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
+            <h2>HTML</h2>
+        </label>
+
+        <label for="css" class="card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+            <h2>CSS</h2>
+        </label>
+
+        <label for="python" class="card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+            <h2>PYTHON</h2>
+        </label>
+
+        <label for="java" class="card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+            <h2>JAVA</h2>
+        </label>
+
+    </div>
+
+    <!-- HTML Description -->
+
+    <div class="description html-description">
+        <h2>HTML Tutorial</h2>
+
+        <p>
+            HTML stands for HyperText Markup Language.
+            It is used to create the structure of web pages.
+            HTML provides headings, paragraphs, images,
+            links, tables and forms.
+        </p>
+
+        <a href="https://www.w3schools.com/html/"
+           target="_blank" class="btn">
+            Start Tutorial
+        </a>
+    </div>
+
+    <!-- CSS Description -->
+
+    <div class="description css-description">
+        <h2>CSS Tutorial</h2>
+
+        <p>
+            CSS stands for Cascading Style Sheets.
+            It is used to design and style web pages.
+            CSS controls colors, fonts, backgrounds,
+            layouts, animations and responsive designs.
+        </p>
+
+        <a href="https://www.w3schools.com/css/"
+           target="_blank" class="btn">
+            Start Tutorial
+        </a>
+    </div>
+
+    <!-- Python Description -->
+
+    <div class="description python-description">
+        <h2>Python Tutorial</h2>
+
+        <p>
+            Python is a popular programming language.
+            It is easy to learn and understand.
+            Python is used for web development,
+            artificial intelligence, data science
+            and software development.
+        </p>
+
+        <a href="https://www.w3schools.com/python/"
+           target="_blank" class="btn">
+            Start Tutorial
+        </a>
+    </div>
+
+    <!-- Java Description -->
+
+    <div class="description java-description">
+        <h2>Java Tutorial</h2>
+
+        <p>
+            Java is a powerful object-oriented
+            programming language.
+            It is used to develop desktop applications,
+            mobile applications and web applications.
+            Java is popular for software development.
+        </p>
+
+        <a href="https://www.w3schools.com/java/"
+           target="_blank" class="btn">
+            Start Tutorial
+        </a>
+    </div>
+
+</body>
+</html>
